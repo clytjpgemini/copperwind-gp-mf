@@ -1,0 +1,7 @@
+out/
+out-check-1/
+out-check-2/
+node_modules/
+*.tar.gz
+.DS_Store
+Thumbs.db

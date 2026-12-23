@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copperwind Grand Prix</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="gl-canvas"></canvas>
+    <canvas id="hud-canvas"></canvas>
+
+    <div id="title-overlay" class="overlay">
+      <div class="title-panel">
+        <div class="title-crest">
+          <div class="crest-eyebrow">SUNLIT ARCADE RACING</div>
+          <h1 class="crest-title">COPPERWIND</h1>
+          <div class="crest-sub">GRAND PRIX</div>
+        </div>
+
+        <div class="selector-group">
+          <div class="group-label">SELECT CIRCUIT</div>
+          <div id="track-cards" class="track-cards"></div>
+        </div>
+
+        <div class="selector-row">
+          <div class="selector-group compact">
+            <div class="group-label">MODE</div>
+            <div class="pill-row">
+              <button class="pill-btn active" data-mode="single">SINGLE RACE</button>
+              <button class="pill-btn" data-mode="cup">3-RACE CUP</button>
+            </div>
+          </div>
+          <div class="selector-group compact">
+            <div class="group-label">RACER</div>
+            <div id="racer-swatches" class="racer-swatches"></div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button id="play-btn" class="cta-btn">START RACE</button>
+          <div class="controls-strip">
+            <span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> Drive</span>
+            <span><kbd>SPACE</kbd> Drift</span>
+            <span><kbd>E</kbd> / <kbd>CLICK</kbd> Item</span>
+            <span><kbd>M</kbd> Audio</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="overlay hidden">
+      <div class="modal-card">
+        <h2>RACE PAUSED</h2>
+        <div class="modal-actions">
+          <button id="resume-btn" class="cta-btn small">RESUME</button>
+          <button id="restart-btn" class="sec-btn">RESTART</button>
+          <button id="menu-btn" class="sec-btn">TITLE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="finish-overlay" class="overlay finish-corner hidden">
+      <div id="standings-card" class="standings-card">
+        <div class="standings-head">
+          <span id="standings-title">FINAL STANDINGS</span>
+          <span id="standings-track" class="standings-sub">WINDMILL MEADOW</span>
+        </div>
+        <div id="standings-rows" class="standings-rows"></div>
+        <div class="standings-actions">
+          <button id="play-again-btn" class="cta-btn tiny">PLAY AGAIN</button>
+          <button id="next-track-btn" class="sec-btn tiny">NEXT CIRCUIT</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="audio-toggle" class="icon-btn" title="Toggle Audio (M)">♪</button>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
